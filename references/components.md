@@ -2904,3 +2904,221 @@ CSS Grid两栏布局、2px粗边框系统、酒店名跨列、日期蓝色大字
   .hotel-grid .eg-col-left { border-right: none; border-bottom: 1px solid var(--ink); }
 }
 ```
+
+---
+
+## 23. 极简大字价格对比（卡片用）
+
+适用场景：活动规则卡片中的价格/数值对比、限时优惠展示。大数字冲击 + 底部注释。
+
+```html
+<div class="price-minimal">
+  <div class="pm-label">01 · 邀请返利</div>
+  <div class="pm-big">$2 → <span class="pm-hl">$4</span></div>
+  <p class="pm-explain">
+    你的邀请码每成功注册一人<br>
+    你拿 <strong>$4 credit</strong>，对方拿 $2 credit
+  </p>
+  <div class="pm-divider"></div>
+  <p class="pm-footnote">✓ 返佣比例不变</p>
+</div>
+```
+
+```css
+.price-minimal {
+  padding: 100px 90px;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+}
+.price-minimal .pm-label {
+  font-size: 30px; color: var(--orange); font-weight: 700;
+  letter-spacing: 3px; margin-bottom: 40px;
+}
+.price-minimal .pm-big {
+  font-family: 'Noto Serif SC', serif; font-weight: 900;
+  font-size: 120px; color: var(--ink); line-height: 1.2; margin-bottom: 32px;
+}
+.price-minimal .pm-big .pm-hl { color: var(--orange); }
+.price-minimal .pm-explain {
+  font-size: 38px; color: var(--ink-light); line-height: 1.8;
+  margin-bottom: 56px; max-width: 800px;
+}
+.price-minimal .pm-explain strong { color: var(--ink); }
+.price-minimal .pm-divider {
+  width: 100%; height: 2px; background: var(--orange-light); margin-bottom: 40px;
+}
+.price-minimal .pm-footnote {
+  font-size: 30px; color: var(--ink-faint); line-height: 1.8;
+}
+```
+
+---
+
+## 24. 编号圆圈竖排列表（卡片用）
+
+适用场景：里程碑/阶梯式奖励展示、有层级的数据点。圆圈节点 + 连接线。
+
+```html
+<div class="circle-list">
+  <h2>🏆 里程碑奖励</h2>
+  <div class="cl-items">
+    <div class="cl-item">
+      <div class="cl-circle"><span>50</span></div>
+      <div class="cl-info">
+        <div class="cl-label">达成 50 人</div>
+        <div class="cl-value">+$30</div>
+      </div>
+    </div>
+    <div class="cl-connector"></div>
+    <div class="cl-item">
+      <div class="cl-circle"><span>100</span></div>
+      <div class="cl-info">
+        <div class="cl-label">达成 100 人</div>
+        <div class="cl-value">+$70</div>
+      </div>
+    </div>
+    <div class="cl-connector"></div>
+    <div class="cl-item">
+      <div class="cl-circle"><span>200</span></div>
+      <div class="cl-info">
+        <div class="cl-label">达成 200 人</div>
+        <div class="cl-value">+$150</div>
+      </div>
+    </div>
+  </div>
+  <div class="cl-summary">
+    💡 <strong>可叠加！</strong> 拉满 200 人 = <strong>$1,050</strong>
+  </div>
+</div>
+```
+
+```css
+.circle-list { padding: 80px 90px; }
+.circle-list h2 {
+  font-family: 'Noto Serif SC', serif; font-weight: 900;
+  font-size: 56px; color: var(--ink); margin-bottom: 56px;
+}
+.circle-list .cl-items { display: flex; flex-direction: column; gap: 40px; }
+.circle-list .cl-item { display: flex; align-items: center; gap: 36px; }
+.circle-list .cl-circle {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--orange-light); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  border: 4px solid var(--orange);
+}
+.circle-list .cl-circle span {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 48px; font-weight: 700; color: var(--orange);
+}
+.circle-list .cl-info .cl-label { font-size: 36px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.circle-list .cl-info .cl-value { font-size: 44px; font-weight: 900; color: var(--orange); }
+.circle-list .cl-connector {
+  width: 4px; height: 32px; background: var(--orange-light); margin-left: 58px;
+}
+.circle-list .cl-summary {
+  margin-top: 56px; padding: 32px 40px; background: #fff;
+  border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  font-size: 30px; color: var(--ink-light); line-height: 1.8;
+}
+.circle-list .cl-summary strong { color: var(--orange-deep); }
+```
+
+---
+
+## 25. 时间线竖排（卡片用）
+
+适用场景：按时间/阶段展示信息流、结算说明、流程步骤。左侧圆点+竖线 + 右侧内容。
+
+```html
+<div class="timeline-card">
+  <h2>💰 怎么结算？</h2>
+  <div class="tc-timeline">
+    <div class="tc-item">
+      <h3>返利积分 · 即时到账</h3>
+      <p>每成功邀请一人注册 → $4 credit 即时发放</p>
+      <span class="tc-tag">实时</span>
+    </div>
+    <div class="tc-item">
+      <h3>里程碑奖励 · 活动结束后发放</h3>
+      <p>50人/100人/200人 三档额外奖励<br>活动结束后一周内统计发放，可叠加</p>
+      <span class="tc-tag">6.22 前</span>
+    </div>
+    <div class="tc-item">
+      <h3>返佣 · 持续收益</h3>
+      <p>被邀请人首月付费持续返佣</p>
+      <span class="tc-tag">长期</span>
+    </div>
+  </div>
+  <div class="tc-bottom">
+    拉满 200 人 = <strong>$1,050</strong>
+  </div>
+</div>
+```
+
+```css
+.timeline-card { padding: 80px 90px; }
+.timeline-card h2 {
+  font-family: 'Noto Serif SC', serif; font-weight: 900;
+  font-size: 56px; color: var(--ink); margin-bottom: 56px;
+}
+.timeline-card .tc-timeline { position: relative; padding-left: 48px; }
+.timeline-card .tc-timeline::before {
+  content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+  width: 4px; background: var(--orange-light); border-radius: 2px;
+}
+.timeline-card .tc-item { position: relative; margin-bottom: 56px; }
+.timeline-card .tc-item::before {
+  content: ''; position: absolute; left: -40px; top: 8px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--orange); border: 4px solid var(--cream-dark);
+}
+.timeline-card .tc-item h3 { font-size: 38px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.timeline-card .tc-item p { font-size: 30px; color: var(--ink-light); line-height: 1.7; }
+.timeline-card .tc-tag {
+  display: inline-block; margin-top: 12px;
+  background: var(--orange-light); color: var(--orange-deep);
+  font-size: 24px; font-weight: 700; padding: 6px 16px; border-radius: 6px;
+}
+.timeline-card .tc-bottom {
+  margin-top: 24px; padding: 36px 40px;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  font-size: 32px; color: var(--ink); line-height: 1.8; text-align: center;
+}
+.timeline-card .tc-bottom strong { color: var(--orange-deep); font-size: 40px; }
+```
+
+---
+
+## 26. 全幅品牌色尾页（卡片用）
+
+适用场景：卡片最后一页、CTA收尾页。全幅橙色底 + 白色文字 + 白色logo。
+
+```html
+<div class="brand-end">
+  <p class="be-quote">Hey，我想给你介绍<br>我认识的好朋友Cola</p>
+  <div class="be-logo-row">
+    <img src="avatar-white.png" alt="Cola">
+    <span>ColaOS</span>
+  </div>
+  <p class="be-tagline">首个有灵魂的操作系统</p>
+</div>
+```
+
+```css
+.brand-end {
+  background: var(--orange); display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: 100px 90px; height: 100%;
+}
+.brand-end .be-quote {
+  font-family: 'Noto Serif SC', serif; font-weight: 900;
+  font-size: 64px; line-height: 1.6; color: #fff; margin-bottom: 56px;
+}
+.brand-end .be-logo-row {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 16px;
+}
+.brand-end .be-logo-row img { width: 72px; height: 72px; object-fit: contain; }
+.brand-end .be-logo-row span { font-size: 36px; font-weight: 700; color: #fff; }
+.brand-end .be-tagline { font-size: 28px; color: rgba(255,255,255,0.7); letter-spacing: 2px; }
+```
