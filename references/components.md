@@ -3122,3 +3122,90 @@ CSS Grid两栏布局、2px粗边框系统、酒店名跨列、日期蓝色大字
 .brand-end .be-logo-row span { font-size: 36px; font-weight: 700; color: #fff; }
 .brand-end .be-tagline { font-size: 28px; color: rgba(255,255,255,0.7); letter-spacing: 2px; }
 ```
+
+---
+
+## 27. 对话气泡卡片（用户证言/Aha Moment）
+
+适用场景：用户原话展示、Aha Moment、对话截取、用户反馈卡片。模拟Cola与用户对话的气泡形式。
+
+```html
+<div class="chat-card">
+  <div class="bubble user-bubble">用户说的话放这里</div>
+  <div class="bubble cola-bubble">Cola的回复放这里</div>
+  <div class="chat-author">— 用户昵称</div>
+  <img class="chat-logo" src="Cola_Symbol_Orange.png">
+</div>
+```
+
+```css
+.chat-card {
+  background: #faf6eb;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 80px; gap: 40px;
+  height: 100%; position: relative;
+}
+.chat-card .bubble {
+  max-width: 85%; padding: 48px 56px;
+  border-radius: 32px;
+  font: 400 40px/1.7 'Noto Sans SC', sans-serif;
+}
+.chat-card .user-bubble {
+  background: #fff; color: #1A1A2E;
+  align-self: flex-end; border-bottom-right-radius: 8px;
+}
+.chat-card .cola-bubble {
+  background: #F1752D; color: #fff;
+  align-self: flex-start; border-bottom-left-radius: 8px;
+  font-weight: 700;
+}
+.chat-card .chat-author {
+  font: 700 28px 'Noto Sans SC', sans-serif;
+  color: #888; text-align: right; margin-top: 20px;
+}
+.chat-card .chat-logo {
+  position: absolute; bottom: 60px; left: 80px; height: 40px;
+}
+```
+
+---
+
+## 28. 渐变橙底白字卡片（金句/证言强调）
+
+适用场景：用户金句、核心卖点、高光时刻展示。全屏橙色渐变底+白色大字，视觉冲击力强。
+
+```html
+<div class="orange-quote-card">
+  <div class="oq-deco">"</div>
+  <p class="oq-text">用户原话或金句放这里</p>
+  <div class="oq-author">— 用户昵称</div>
+  <img class="oq-logo" src="Cola_Symbol_Orange.png">
+</div>
+```
+
+```css
+.orange-quote-card {
+  background: linear-gradient(135deg, #F1752D 0%, #D45A1A 100%);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 100px; height: 100%; position: relative;
+}
+.orange-quote-card .oq-deco {
+  position: absolute; bottom: -40px; right: -40px;
+  font: 900 500px 'Fraunces', serif;
+  color: rgba(255,255,255,0.06); line-height: 1;
+}
+.orange-quote-card .oq-text {
+  font: 900 56px/1.7 'Noto Serif SC', serif;
+  color: #fff; margin-bottom: 60px;
+}
+.orange-quote-card .oq-author {
+  font: 400 32px 'Noto Sans SC', sans-serif;
+  color: rgba(255,255,255,0.8);
+}
+.orange-quote-card .oq-logo {
+  position: absolute; top: 80px; left: 100px;
+  height: 44px; filter: brightness(10);
+}
+```
