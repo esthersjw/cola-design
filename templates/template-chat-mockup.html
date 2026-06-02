@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cola Chat Interface Mockup</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #1a1a1a; display: flex; justify-content: center; padding: 40px; font-family: -apple-system, 'PingFang SC', 'SF Pro Text', sans-serif; }
+
+.window {
+  width: 960px;
+  height: 680px;
+  background: #f9f8f5;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+/* === 左侧栏 === */
+.sidebar {
+  width: 72px;
+  background: #f9f8f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+  border-right: 1px solid #e5e3df;
+  flex-shrink: 0;
+}
+.traffic-lights {
+  display: flex;
+  gap: 7px;
+  align-self: flex-start;
+  padding-left: 14px;
+  margin-bottom: 0;
+}
+.traffic-lights span {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.tl-red { background: #ff5f56; }
+.tl-yellow { background: #ffbd2e; }
+.tl-green { background: #27c93f; }
+
+.sidebar-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.sidebar-avatar {
+  width: 48px; height: 48px;
+}
+.sidebar-avatar img { width: 100%; height: 100%; object-fit: contain; }
+
+.sidebar-mic {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #f0efec;
+  border: 1px solid #e2e0dc;
+  display: flex; align-items: center; justify-content: center;
+}
+.sidebar-mic svg {
+  width: 20px; height: 20px;
+  fill: none;
+  stroke: #555;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* === 主区域 === */
+.main { flex: 1; display: flex; flex-direction: column; }
+
+/* 顶部Tab */
+.topbar {
+  height: 44px;
+  background: #fafaf9;
+  border-bottom: 1px solid #eae8e4;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.tab {
+  font-size: 13px;
+  color: #999;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+  cursor: default;
+}
+.tab.active {
+  color: #1a1a1a;
+  font-weight: 600;
+  border-bottom-color: #1a1a1a;
+}
+.topbar-spacer { flex: 1; }
+.topbar-icons { display: flex; gap: 14px; }
+.topbar-icons svg { width: 16px; height: 16px; fill: #999; }
+
+/* 搜索栏 */
+.search-bar {
+  height: 36px;
+  margin: 12px 20px;
+  background: #efede9;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.search-bar svg { width: 14px; height: 14px; fill: #aaa; }
+.search-bar span { font-size: 13px; color: #aaa; }
+
+/* === 聊天区 === */
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* Cola消息 */
+.msg-cola {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 85%;
+}
+.msg-cola .avatar {
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.msg-cola .content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1a1a1a;
+  outline: none;
+}
+.msg-cola .content:focus {
+  background: rgba(241,117,45,0.05);
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin: -4px -8px;
+}
+
+/* Cola消息内的碎碎念（和正文是同一个消息组） */
+.msg-cola .mutter {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #999;
+  margin-bottom: 4px;
+  outline: none;
+}
+.msg-cola .mutter::before {
+  content: '•';
+  margin-right: 2px;
+}
+.msg-cola .mutter:focus {
+  background: rgba(0,0,0,0.03);
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin: -2px -6px;
+}
+
+/* 用户消息 */
+.msg-user {
+  align-self: flex-end;
+  max-width: 72%;
+}
+.msg-user .bubble {
+  background: #e8e6e1;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1a1a1a;
+  outline: none;
+}
+.msg-user .bubble:focus {
+  box-shadow: 0 0 0 2px rgba(241,117,45,0.3);
+}
+
+/* === 底部输入栏 === */
+.input-bar {
+  background: #f9f8f5;
+  padding: 12px 16px;
+  flex-shrink: 0;
+}
+.input-container {
+  width: 100%;
+  min-height: 88px;
+  background: #fafaf8;
+  border: 1px solid #e0dfdb;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 10px;
+}
+.input-container .input-text {
+  flex: 1;
+  font-size: 14px;
+  color: #aaa;
+  line-height: 1.5;
+  outline: none;
+  border: none;
+  background: none;
+  resize: none;
+  font-family: inherit;
+}
+.input-container .input-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.input-container .toolbar-left {
+  display: flex; align-items: center; gap: 10px;
+}
+.input-container .toolbar-left svg { cursor: pointer; }
+.input-container .toolbar-left .icon-clip { width: 16px; height: 16px; }
+.input-container .toolbar-left .icon-at { width: 18px; height: 18px; }
+.input-container .toolbar-right {
+  display: flex; align-items: center; gap: 14px;
+}
+.input-container .model-tag {
+  font-size: 13px;
+  color: #333;
+  display: flex; align-items: center; gap: 2px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.input-container .model-tag::after { content: '▾'; font-size: 10px; color: #666; margin-left: 1px; }
+.input-container .send-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #eeeae4;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.input-container .send-btn svg { width: 15px; height: 15px; }
+
+/* 提示 */
+.edit-hint {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="edit-hint">💡 点击任何文字可编辑</div>
+
+<div class="window">
+  <!-- 左侧栏 -->
+  <div class="sidebar">
+    <div class="traffic-lights">
+      <span class="tl-red"></span>
+      <span class="tl-yellow"></span>
+      <span class="tl-green"></span>
+    </div>
+    <div class="sidebar-content">
+      <div class="sidebar-avatar">
+        <img src="Cola_Symbol_Orange.png" alt="Cola">
+      </div>
+      <div class="sidebar-mic">
+        <svg viewBox="0 0 24 24">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主区域 -->
+  <div class="main">
+    <!-- 顶部 -->
+    <div class="topbar">
+      <span class="tab active">对话</span>
+      <span class="tab">交付</span>
+      <span class="tab">闹钟</span>
+      <span class="tab">心迹</span>
+      <span class="tab">接入</span>
+      <span class="tab">Beta</span>
+      <span class="topbar-spacer"></span>
+      <div class="topbar-icons">
+        <svg viewBox="0 0 24 24"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" fill="none" stroke="#999" stroke-width="2"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="#999" stroke-width="2"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="#999" stroke-width="2"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="#999" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="#999" stroke-width="2"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="#999" stroke-width="2"/><path d="M9 3v18" fill="none" stroke="#999" stroke-width="2"/></svg>
+      </div>
+    </div>
+
+    <!-- 搜索栏 -->
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="#aaa" stroke-width="2"/><path d="M21 21l-4.35-4.35" fill="none" stroke="#aaa" stroke-width="2"/></svg>
+      <span>搜索聊天记录...</span>
+    </div>
+
+    <!-- 聊天区（可编辑） -->
+    <div class="chat-area">
+      <div class="msg-user">
+        <div class="bubble" contenteditable="true">帮我做一个个人网站，要有设计感，暖色调</div>
+      </div>
+
+      <div class="msg-cola">
+        <div class="avatar">
+          <img src="Cola_Symbol_Orange.png" style="width:100%;height:100%;object-fit:contain;">
+        </div>
+        <div class="content">
+          <div class="mutter" contenteditable="true">这个我闭着眼都能搞定。</div>
+          <div contenteditable="true">好的。先确认几个事：
+
+1. 你想放哪些板块？（关于我 / 作品集 / 联系方式？）
+2. 有没有参考网站我可以看看风格？
+3. 域名想好了吗？
+
+告诉我大方向，我直接出第一版给你看。</div>
+        </div>
+      </div>
+
+      <div class="msg-user">
+        <div class="bubble" contenteditable="true">就关于我、作品集、还有联系方式吧。风格你看着来，我相信你</div>
+      </div>
+
+      <div class="msg-cola">
+        <div class="avatar">
+          <img src="Cola_Symbol_Orange.png" style="width:100%;height:100%;object-fit:contain;">
+        </div>
+        <div class="content">
+          <div class="mutter" contenteditable="true">嘿嘿这个我熟。</div>
+          <div contenteditable="true">收到。给你出了第一版 👇
+
+用了暖白底 + 橙色点缀，整体克制但有温度。作品集用了瀑布流卡片，hover有微动效。你看看方向对不对，不对我再调。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部输入栏 -->
+    <div class="input-bar">
+      <div class="input-container">
+        <div class="input-text">输入消息... @ 提及联系人</div>
+        <div class="input-toolbar">
+          <div class="toolbar-left">
+            <svg class="icon-clip" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" fill="none" stroke="#999" stroke-width="2"/></svg>
+            <svg class="icon-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="#999" stroke-width="2"/><path d="M16 12v1a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" fill="none" stroke="#999" stroke-width="2"/></svg>
+          </div>
+          <div class="toolbar-right">
+            <span class="model-tag">Max</span>
+            <div class="send-btn">
+              <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
