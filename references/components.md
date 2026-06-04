@@ -3349,3 +3349,55 @@ CSS Grid两栏布局、2px粗边框系统、酒店名跨列、日期蓝色大字
 }
 .ba-item .ba-after .hl { color: var(--orange); }
 ```
+
+---
+
+## 32. Emoji居中用户证言卡片（Aha Moment）
+
+适用场景：单条用户原话展示，3:4竖版小红书卡片，配大emoji增加情绪感染力
+
+```html
+<div class="aha-emoji-card">
+  <div class="emoji">🫶</div>
+  <p class="qt">当属<span class="hl">"心迹"</span><br>无论是用来回顾片刻的记忆<br>还是整理一路过来的行程<br>都非常实用和温馨</p>
+  <p class="un">— Ryuuu · Cola用户</p>
+</div>
+```
+
+```css
+.aha-emoji-card {
+  width: 1080px;
+  height: 1440px;
+  background: var(--cream); /* #FFF8F0 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 90px;
+}
+.aha-emoji-card .emoji {
+  font-size: 120px;
+  margin-bottom: 48px;
+}
+.aha-emoji-card .qt {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.7;
+  max-width: 800px;
+  margin-bottom: 40px;
+  color: var(--ink);
+}
+.aha-emoji-card .qt .hl { color: var(--orange); }
+.aha-emoji-card .un {
+  font-size: 28px;
+  color: var(--ink-faint);
+}
+```
+
+使用要点：
+- emoji选择要贴合用户原话的情绪（🫶温暖/🪞自省/🌙深夜/🤯震惊/💡顿悟）
+- 原话中的关键词/功能名用 `.hl` 高亮
+- 用 `<br>` 手动断行，控制阅读节奏，不要挤成一坨
+- 用户署名格式：`— 昵称 · Cola用户`
+- 导出尺寸：1080×1440（3:4），建议2倍清晰度（2160×2880）
