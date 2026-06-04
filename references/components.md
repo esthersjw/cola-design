@@ -3209,3 +3209,143 @@ CSS Grid两栏布局、2px粗边框系统、酒店名跨列、日期蓝色大字
   height: 44px; filter: brightness(10);
 }
 ```
+
+## 29. 竖排大数字+右侧说明（数据展示）
+
+适用场景：展示2-4条数据指标，左侧oversized数字+右侧标题说明，横线分隔
+
+```html
+<div class="data-rows">
+  <div class="data-row">
+    <span class="dr-num">2-3h</span>
+    <div class="dr-desc">
+      <div class="dr-title">每天与AI在一起的时间</div>
+      <div class="dr-sub">主要是研究、阅读和思考</div>
+    </div>
+  </div>
+  <div class="data-row">
+    <span class="dr-num">$500+</span>
+    <div class="dr-desc">
+      <div class="dr-title">个人每月token消耗</div>
+      <div class="dr-sub">主要消耗在自己的产品ColaOS里</div>
+    </div>
+  </div>
+</div>
+```
+
+```css
+.data-rows { display: flex; flex-direction: column; gap: 0; }
+.data-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 52px 0;
+}
+.data-row:first-child { padding-top: 0; }
+.data-row:last-child { border-bottom: none; padding-bottom: 0; }
+.data-row .dr-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 88px;
+  font-weight: 700;
+  color: var(--orange);
+  width: 300px;
+  flex-shrink: 0;
+  text-align: left;
+}
+.data-row .dr-desc { flex: 1; padding-left: 24px; }
+.data-row .dr-title { font-size: 38px; font-weight: 700; margin-bottom: 8px; }
+.data-row .dr-sub { font-size: 30px; color: var(--ink-light); line-height: 1.5; }
+```
+
+## 30. Oversized背景文字金句页
+
+适用场景：单句金句占满全页，背景有大字装饰（英文/数字），居中排版
+
+```html
+<div class="quote-oversized">
+  <span class="qo-bg">cognition</span>
+  <div class="qo-content">
+    <p class="qo-sentence">AI改变了很多习惯<br><br>但更底层的是<br>它<span class="hl">改变了我理解世界的方式</span></p>
+    <p class="qo-sub">认知方式一变，生活、目标和公司管理都会跟着变</p>
+    <div class="qo-divider"></div>
+  </div>
+</div>
+```
+
+```css
+.quote-oversized {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 100px;
+  height: 100%;
+}
+.qo-bg {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 280px;
+  color: var(--orange);
+  opacity: 0.05;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+  white-space: nowrap;
+}
+.qo-content { position: relative; z-index: 1; max-width: 820px; }
+.qo-sentence {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 68px;
+  line-height: 1.55;
+  margin-bottom: 56px;
+}
+.qo-sentence .hl { color: var(--orange); }
+.qo-sub { font-size: 34px; color: var(--ink-light); line-height: 1.7; }
+.qo-divider { width: 48px; height: 4px; background: var(--orange); border-radius: 2px; margin: 48px auto 0; }
+```
+
+## 31. 删除线Before/After对比
+
+适用场景：展示"以前→现在"的对比变化，旧文字用删除线+淡色，新文字加粗+高亮
+
+```html
+<div class="ba-list">
+  <div class="ba-item">
+    <p class="ba-before">手动建双链笔记，维护标签系统</p>
+    <p class="ba-after">同步一个月后，<span class="hl">自动关联过去的材料</span>，比双链更自然</p>
+  </div>
+  <div class="ba-item">
+    <p class="ba-before">写完文章自己review，或找朋友看</p>
+    <p class="ba-after">Cola说<span class="hl">"这篇有点爹味"</span>——然后给修改思路</p>
+  </div>
+  <div class="ba-item">
+    <p class="ba-before">AI只能跟指令走，跟不上思路</p>
+    <p class="ba-after">它会劝你<span class="hl">"这件事你不应该做"</span>——像真正的朋友</p>
+  </div>
+</div>
+```
+
+```css
+.ba-list { display: flex; flex-direction: column; gap: 56px; }
+.ba-item .ba-before {
+  font-size: 36px;
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-faint);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.ba-item .ba-after {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.ba-item .ba-after .hl { color: var(--orange); }
+```
