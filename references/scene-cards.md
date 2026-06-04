@@ -56,7 +56,9 @@
 - ❌ 不要所有页都用同一种layout
 - ❌ **不要用黑色/深色底色的页面** - 3:4图文卡片不允许使用深色底色(#1A1A2E、#151821等)。包括之前的"深色面板页"概念,全部禁止。只用暖白/奶白/浅橙底色。
 - ❌ **Logo不加圆框border** - avatar.png直接展示,不要给它加border、圆形边框、投影
-- ❌ **不要用品牌三色渐变条** - 顶部/底部的"橙→深灰→暖白"渐变线条装饰,禁止使用。包括 `linear-gradient(90deg, var(--orange) 60%, var(--dark) 80%, var(--warm-white) 100%)` 这种写法,不允许出现在卡片上。
+- ❌ **不要用品牌三色渐变条** — 顶部/底部的“橙→深灰→暖白”渐变线条装饰，禁止使用。包括 `linear-gradient(90deg, var(--orange) 60%, var(--dark) 80%, var(--warm-white) 100%)` 这种写法，不允许出现在卡片上。
+- ❌ **不要用左右双列并排卡片对比** — 两列卡片左右摆中间放vs的布局，太模板化，禁止。
+- ❌ **不要用2×2四宫格居中布局** — 四个icon居中的grid布局，太丑太普通，禁止。
 
 ---
 
@@ -67,8 +69,8 @@
 - 副标题(44px)一行显示,紧跟标题下方,`white-space: nowrap`
 - 圆形头像(`avatar.png`,120px,**不加border**,直接展示png)
 - 署名「Cola」44px + 介绍34px
-- 整体边框：`border: 28px solid #F1752D`
-- 背景加浅色网格质感（`background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 40px 40px`）
+- 整体边框:`border: 28px solid #F1752D`
+- 背景加浅色网格质感(`background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 40px 40px`)
 - 中间留白区域给用户放效果图/截图
 - ❗ 不要加顶部或底部渐变色条
 
@@ -78,11 +80,11 @@
 - 页码编号用 oversized 淡色装饰数字
 
 ### 最后一页 尾页
-- 金句（oversized引号装饰 `“` ，Fraunces 200px，opacity 0.15）
+- 金句(oversized引号装饰 `"` ,Fraunces 200px,opacity 0.15)
 - 圆形头像 + 署名「Cola」
-- CTA：「关注 Cola」
-- 一行小字：`你的AI伙伴 | 温暖有灵魂的科技`
-- ❗ 不要加底部渐变色条（已禁止）
+- CTA:「关注 Cola」
+- 一行小字:`你的AI伙伴 | 温暖有灵魂的科技`
+- ❗ 不要加底部渐变色条(已禁止)
 
 ---
 
