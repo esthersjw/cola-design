@@ -45,9 +45,63 @@
 | 尺寸 | 1080×1440px(3:4) |
 | 最多张数 | 18张(小红书上限) |
 | 文件形式 | 所有卡片放一个HTML文件,每张一个 `div.card` |
-| 导出方式 | 顶部固定"一键导出PNG"按钮(html2canvas本地文件 + JSZip打包为zip一次性下载) |
+| 导出方式 | 顶部固定"一键导出PNG"按钮(html2canvas CDN + JSZip CDN打包为zip一次性下载) |
 | 浏览器预览 | `transform: scale(0.45); transform-origin: top center; margin-bottom: -792px` |
 | 本地服务器 | 用 `python3 -m http.server 8765` 打开,确保html2canvas加载正常 |
+
+### 导出脚本标准写法（必须使用）
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+async function exportAll() {
+  const btn = document.querySelector('.export-bar button');
+  btn.textContent = '导出中...';
+  btn.disabled = true;
+  await document.fonts.ready;
+  const cards = document.querySelectorAll('.card');
+  const zip = new JSZip();
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const origTransform = card.style.transform;
+    const origMargin = card.style.marginBottom;
+    card.style.transform = 'none';
+    card.style.marginBottom = '0';
+    await new Promise(r => setTimeout(r, 100));
+    const canvas = await html2canvas(card, {
+      width: 1080,
+      height: 1440,
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#FFF8F0',
+      logging: false
+    });
+    card.style.transform = origTransform || 'scale(0.45)';
+    card.style.transformOrigin = 'top center';
+    card.style.marginBottom = origMargin || '-792px';
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    zip.file(`card-${String(i+1).padStart(2,'0')}.png`, blob);
+  }
+  const content = await zip.generateAsync({ type: 'blob' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(content);
+  a.download = 'export.zip';
+  a.click();
+  btn.textContent = '📥 一键导出全部PNG';
+  btn.disabled = false;
+}
+</script>
+```
+
+**关键点：**
+- `document.fonts.ready`：等字体加载完再截图
+- 每张截图前 `setTimeout(r, 100)`：让浏览器重绘完成
+- `allowTaint: true`：允许跨域图片
+- `backgroundColor: '#FFF8F0'`：显式指定背景色，防止透明底
+- 保存并恢复原始transform/margin，不硬编码数值
+- 按钮显示
 
 ---
 
