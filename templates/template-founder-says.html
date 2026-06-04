@@ -1,0 +1,154 @@
+<!--
+  模板：「ColaOS · 创始人说」系列封面
+  用法：替换 h1 内文字和 .subtitle 内容即可
+  尺寸：1080×1440（3:4小红书图文）
+  背景：暖白 #FFF8F0 + 浅色网格质感
+  规则：Logo不加border，不加渐变条
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创始人说 · 封面模板</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --orange: #F1752D;
+  --orange-light: #FFE0CC;
+  --deep-orange: #D45A1A;
+  --dark: #1A1A2E;
+  --cream: #FFF8F0;
+  --ink: #1A1A2E;
+  --ink-light: #4A4A5A;
+  --ink-faint: #8A8A9A;
+}
+
+.card {
+  width: 1080px;
+  height: 1440px;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  padding: 100px 90px 80px;
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.tag {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--orange);
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 6px;
+  letter-spacing: 2px;
+  align-self: flex-start;
+}
+
+.title-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 96px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+h1 .hl {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  padding: 6px 28px;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+
+.subtitle {
+  font-size: 36px;
+  color: var(--ink-light);
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 52px;
+}
+
+.bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.author-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.author-info .name {
+  font-size: 32px;
+  font-weight: 700;
+}
+.author-info .desc {
+  font-size: 22px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+.source-badge {
+  font-size: 20px;
+  color: var(--ink-faint);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <span class="tag">ColaOS · 创始人说</span>
+  <div class="title-area">
+    <!-- ✏️ 替换这里的标题 -->
+    <h1>我们想做的是<br><span class="hl">一个人</span><br>不做工具</h1>
+    <!-- ✏️ 替换副标题 -->
+    <p class="subtitle">纯工具和纯陪伴都是陷阱，Cola选了第三条路</p>
+  </div>
+  <div class="bottom-row">
+    <div class="author-row">
+      <div class="avatar"><img src="../assets/avatar.png" alt="Cola"></div>
+      <div class="author-info">
+        <div class="name">ColaOS</div>
+        <div class="desc">首个有灵魂的操作系统</div>
+      </div>
+    </div>
+    <!-- ✏️ 来源可选，无来源时删除 -->
+    <span class="source-badge">腾讯研究院 × AI跃迁者调研</span>
+  </div>
+</div>
+
+</body>
+</html>
