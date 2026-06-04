@@ -35,6 +35,7 @@ Cola的视觉识别：
 - 需要头像/圆形标识时用 `assets/avatar.png`
 - 需要横版品牌标识时用 `assets/logo.png`
 - 不允许修改Logo颜色或比例
+- **❗ Logo不加圆框/border** — 直接展示avatar.png，不要给它加任何border、圆形边框、投影。PNG本身已经是圆形的，直接放就行。
 
 ---
 
@@ -96,7 +97,7 @@ Cola的视觉识别：
 
 | 类型 | 禁止 |
 |------|------|
-| 配色 | 不要用蓝色作为主色（那是不二的）、cyan、neon、纯黑白、AI常用的冷灰蓝调 |
+| 配色 | 不要用蓝色作为主色（那是不二的）、cyan、neon、纯黑白、AI常用的冷灰蓝调、**黑色/深色底色的卡片页面（3:4图文场景禁止使用深色底色）** |
 | 字体 | Inter/Roboto/Arial等overused字体（除非明确是终端风格辅助字体）、monospace充当"技术感" |
 | 布局 | 所有section居中、千篇一律卡片网格、cards嵌套cards |
 | 动效 | bounce/elastic、animate width/height、无限循环动画 |

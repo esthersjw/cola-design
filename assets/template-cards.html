@@ -144,7 +144,6 @@ body {
   height: 88px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--orange);
 }
 
 .p-cover .author-name {
@@ -159,42 +158,43 @@ body {
   margin-top: 4px;
 }
 
-/* ========== 深色面板页 ========== */
-.p-dark {
-  background: var(--ink);
+/* ========== 深色面板页 — 已禁止，3:4卡片不允许深色底 ========== */
+/* .p-dark 已移除，请用 .p-accent（浅橙底）替代 */
+.p-accent {
+  background: var(--orange-light);
   display: flex;
   flex-direction: column;
   padding: 80px 80px;
 }
 
-.p-dark .page-num {
+.p-accent .page-num {
   font-family: 'Fraunces', serif;
   font-style: italic;
   font-size: 120px;
   color: var(--orange);
-  opacity: 0.15;
+  opacity: 0.12;
   position: absolute;
   top: 40px;
   right: 80px;
   font-weight: 700;
 }
 
-.p-dark h2 {
+.p-accent h2 {
   font-family: 'Noto Serif SC', serif;
   font-weight: 900;
   font-size: 52px;
-  color: var(--cream);
+  color: var(--ink);
   margin-bottom: 16px;
 }
 
-.p-dark .sub {
+.p-accent .sub {
   font-size: 32px;
   color: var(--orange);
   margin-bottom: 60px;
   font-weight: 500;
 }
 
-.p-dark .items {
+.p-accent .items {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -202,32 +202,32 @@ body {
   gap: 36px;
 }
 
-.p-dark .item {
+.p-accent .item {
   display: flex;
   align-items: flex-start;
   gap: 24px;
 }
 
-.p-dark .item .icon {
+.p-accent .item .icon {
   font-size: 40px;
   flex-shrink: 0;
   width: 56px;
   text-align: center;
 }
 
-.p-dark .item .text {
+.p-accent .item .text {
   font-size: 38px;
-  color: #e8e4de;
+  color: var(--ink);
   line-height: 1.5;
   font-weight: 500;
 }
 
-.p-dark .item .text strong {
-  color: #fff;
+.p-accent .item .text strong {
+  color: var(--ink);
   font-weight: 700;
 }
 
-.p-dark .deco-line {
+.p-accent .deco-line {
   position: absolute;
   bottom: 80px;
   left: 80px;
@@ -335,7 +335,6 @@ body {
   height: 100px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--orange);
   margin-bottom: 20px;
 }
 

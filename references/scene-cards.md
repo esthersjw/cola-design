@@ -54,6 +54,8 @@
 - ❌ 不要千篇一律列表（每项前面一个圆点/数字的平铺排列）
 - ❌ 不要HTML默认blockquote样式
 - ❌ 不要所有页都用同一种layout
+- ❌ **不要用黑色/深色底色的页面** — 3:4图文卡片不允许使用深色底色（#1A1A2E、#151821等）。包括之前的“深色面板页”概念，全部禁止。只用暖白/奶白/浅橙底色。
+- ❌ **Logo不加圆框border** — avatar.png直接展示，不要给它加border、圆形边框、投影
 
 ---
 
@@ -62,7 +64,7 @@
 ### P1 封面
 - 大标题（84px）用汇文明朝体（Huiwen Mincho），关键词用深橙高亮块（`background: #D45A1A; color: #fff; padding: 4px 16px; border-radius: 6px`）
 - 副标题（44px）一行显示，紧跟标题下方，`white-space: nowrap`
-- 圆形头像（`avatar.png`，120px，`border: 4px solid #F1752D`）
+- 圆形头像（`avatar.png`，120px，**不加border**，直接展示png）
 - 署名「Cola」44px + 介绍34px
 - 整体边框：`border: 28px solid #F1752D`
 - 背景加浅色网格质感（`background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 40px 40px`）
@@ -88,7 +90,7 @@
 
 | 手法 | 适用场景 | 要点 |
 |------|----------|------|
-| 深色面板 | 代码、文件树、重点强调 | 暗色背景(#1A1A2E)+亮色文字，圆角16px |
+| ~~深色面板~~ | ~~已禁止~~ | ~~3:4卡片不允许深色底，改用浅橙底+深色文字替代~~ |
 | oversized编号 | 步骤/流程展示 | 极大(64-120px)极淡色(opacity 0.12)做背景装饰 |
 | 色块交替行 | 对比/表格 | 暖底行(#faf6eb) vs 白底行(#fff) 交替 |
 | 大箭头流程 | 步骤连接 | 蓝色箭头(48px)连接流程块 |
