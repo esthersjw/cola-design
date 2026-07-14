@@ -196,32 +196,31 @@
 
 ---
 
-## 6. 全宽深色面板
+## 6. 全宽强调面板（浅色）
 
 **适用**: 重要引用、核心观点、代码展示（打破奶白底节奏）
 
 ```html
-<section class="dark-section">
+<section class="accent-section">
   <div class="container">
-    <blockquote class="dark-quote">重要观点</blockquote>
+    <blockquote class="accent-quote">重要观点</blockquote>
   </div>
 </section>
 ```
 
 ```css
-.dark-section {
-  background: #151821;
-  color: #e2e8f0;
+.accent-section {
+  background: #faf6eb;
   padding: clamp(60px, 8vh, 120px) 0;
 }
-.dark-section .container {
+.accent-section .container {
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 ```
 
-⚠️ 注意：一页最多用1~2个深色面板，用于制造节奏对比。
+⚠️ 注意：禁止使用深色/黑色底色。只能用深奶 `#faf6eb`、浅橙 `#FFE0CC`、或极浅的暖色做强调背景。
 
 ---
 
@@ -595,3 +594,84 @@
 ```
 
 ⚠️ 注意：需要配合JS实现拖拽/缩放。仅用于App型页面。
+
+---
+
+## 横向进度条对比（Bar Comparison）
+
+适用场景：`对比` `前后对比` `数据可视化` `实战结果`
+
+两组横向进度条上下排列，红色=之前/差，蓝色=之后/好。条长度代表程度。底部带图例。
+
+```html
+<div class="compare-bars">
+  <div class="bar-row">
+    <div class="bar-row-label">维度名</div>
+    <div class="bar-pair">
+      <div class="bar-wrap"><div class="bar-fill before" style="width:10%">10%</div></div>
+      <div class="bar-wrap"><div class="bar-fill after" style="width:100%">100%</div></div>
+    </div>
+  </div>
+  <!-- 重复 bar-row ... -->
+  <div class="bar-legend">
+    <span class="leg-before">之前</span>
+    <span class="leg-after">之后</span>
+  </div>
+</div>
+```
+
+```css
+.compare-bars .bar-row { margin-bottom: 24px; }
+.compare-bars .bar-row-label { font-size: 0.8rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.compare-bars .bar-pair { display: flex; gap: 10px; align-items: center; }
+.compare-bars .bar-wrap { flex: 1; height: 36px; background: rgba(0,0,0,0.03); border-radius: 10px; overflow: hidden; }
+.compare-bars .bar-fill { height: 100%; border-radius: 10px; display: flex; align-items: center; padding: 0 14px; font-size: 0.74rem; font-weight: 600; color: #fff; }
+.compare-bars .bar-fill.before { background: var(--red, #E84A5F); opacity: 0.7; }
+.compare-bars .bar-fill.after { background: var(--blue, #2B7FD8); }
+.compare-bars .bar-legend { display: flex; gap: 16px; margin-top: 16px; font-size: 0.7rem; color: var(--ink-light); }
+.compare-bars .bar-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.compare-bars .bar-legend .leg-before::before { background: var(--red, #E84A5F); opacity: 0.7; }
+.compare-bars .bar-legend .leg-after::before { background: var(--blue, #2B7FD8); }
+```
+
+⚠️ 条的width用百分比表示程度。红色条opacity 0.7让它视觉上弱于蓝色。每行一个维度。
+
+---
+
+## 数字高亮双栏对比（Metric Split Comparison）
+
+适用场景：`对比` `前后对比` `数字强调` `结果展示`
+
+左右双栏，左侧浅红底=之前，右侧浅蓝底=之后。每个指标用大号Fraunces数字+小字描述。
+
+```html
+<div class="comp-split">
+  <div class="col before">
+    <div class="col-header">之前 · 旧方案</div>
+    <div class="metric"><div class="metric-num">10%</div><div class="metric-desc">命中率</div></div>
+    <div class="metric"><div class="metric-num">逐条</div><div class="metric-desc">重写每一条</div></div>
+  </div>
+  <div class="col after">
+    <div class="col-header">之后 · 新方案</div>
+    <div class="metric"><div class="metric-num">100%</div><div class="metric-desc">命中率</div></div>
+    <div class="metric"><div class="metric-num">勾选</div><div class="metric-desc">5分钟决策完</div></div>
+  </div>
+</div>
+```
+
+```css
+.comp-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.comp-split .col { padding: 28px; }
+.comp-split .col.before { background: rgba(232,74,95,0.03); border-radius: 14px 0 0 14px; }
+.comp-split .col.after { background: rgba(43,127,216,0.04); border-radius: 0 14px 14px 0; }
+.comp-split .col-header { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid; }
+.comp-split .col.before .col-header { color: var(--red, #E84A5F); border-color: var(--red, #E84A5F); }
+.comp-split .col.after .col-header { color: var(--blue, #2B7FD8); border-color: var(--blue, #2B7FD8); }
+.comp-split .metric { margin-bottom: 16px; }
+.comp-split .metric-num { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 900; line-height: 1.2; }
+.comp-split .col.before .metric-num { color: var(--red, #E84A5F); opacity: 0.7; }
+.comp-split .col.after .metric-num { color: var(--blue, #2B7FD8); }
+.comp-split .metric-desc { font-size: 0.75rem; color: var(--ink-light); margin-top: 2px; }
+```
+
+⚠️ 数字用Fraunces衬线体加粗900。左侧红色数字opacity 0.7弱化。适合3-6个指标对比。

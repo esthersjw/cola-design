@@ -165,7 +165,6 @@ async function exportAll() {
 - 金句(oversized引号装饰 `"` ,Fraunces 200px,opacity 0.15)
 - 圆形头像 + 署名「Cola」
 - CTA:「关注 Cola」
-- 一行小字:`你的AI伙伴 | 温暖有灵魂的科技`
 - ❗ 不要加底部渐变色条(已禁止)
 
 ---
@@ -180,7 +179,7 @@ async function exportAll() {
 | oversized编号 | 步骤/流程展示 | 极大(64-120px)极淡色(opacity 0.12)做背景装饰 |
 | 色块交替行 | 对比/表格 | 暖底行(#faf6eb) vs 白底行(#fff) 交替 |
 | 大箭头流程 | 步骤连接 | 蓝色箭头(48px)连接流程块 |
-| 代码面板 | 代码/文件树/命令 | 深色底+Fira Code+三色圆点title bar |
+| 代码面板 | 代码/文件树/命令 | 深奶底 `#faf6eb` + Fira Code + 三色圆点title bar（禁止黑色底） |
 | 金句装饰 | 核心观点/结尾 | oversized引号+白底圆角卡片 |
 | 问题→解法对比行 | before/after | 左红底右蓝底,✗ vs ✓ 前缀 |
 | 图标+文字横排 | 要点/优势列表 | emoji/icon左对齐+文字说明 |
@@ -193,7 +192,7 @@ async function exportAll() {
 - 头像文件:`assets/avatar.png`
 - 署名固定为:「Cola」
 - 品牌三色比例:橙6 : 深灰3 : 暖白1
-- 背景主色:暖白 `#FFF8F0` / 深奶 `#faf6eb`,深色面板用 `#1A1A2E`
+- 背景主色:暖白 `#FFF8F0` / 深奶 `#faf6eb`（禁止任何深色/黑色底色）
 
 ---
 

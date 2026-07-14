@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品通知卡片 - Cola</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Fraunces:ital,wght@0,700;0,900;1,400;1,700&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --orange: #F1752D;
+  --orange-deep: #D45A1A;
+  --orange-light: #FFE0CC;
+  --dark: #1A1A2E;
+  --warm-white: #FFF8F0;
+  --cream: #FFF8F0;
+  --ink: #1A1A2E;
+  --ink-light: #4A4A5A;
+  --ink-faint: #8A8A9A;
+}
+
+body {
+  background: #e8e4de;
+  font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
+  color: var(--ink);
+  padding: 40px 20px;
+}
+
+/* ========== 导出栏 ========== */
+.export-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  background: var(--ink);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.export-bar button {
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.export-bar button:hover { background: #D45A1A; }
+.export-bar .hint { color: #aaa; font-size: 13px; }
+
+/* ========== 卡片容器 ========== */
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin-top: 80px;
+}
+
+.card {
+  width: 1080px;
+  height: 1440px;
+  position: relative;
+  overflow: hidden;
+  transform: scale(0.45);
+  transform-origin: top center;
+  margin-bottom: -792px;
+  border-radius: 4px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  background: var(--cream);
+}
+
+/* ========== 理念/愿景页 ========== */
+.p-philosophy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 90px;
+  text-align: left;
+}
+.p-philosophy .big-quote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 200px;
+  color: var(--orange);
+  opacity: 0.12;
+  line-height: 0.6;
+  margin-bottom: 40px;
+}
+.p-philosophy .body-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.9;
+  color: var(--ink);
+  max-width: 920px;
+}
+.p-philosophy .body-text .hl {
+  color: var(--orange);
+}
+.p-philosophy .page-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 100px;
+  color: var(--orange);
+  opacity: 0.1;
+  position: absolute;
+  bottom: 40px;
+  right: 80px;
+  font-weight: 700;
+}
+
+/* ========== 统一功能/内容页 ========== */
+.p-content {
+  display: flex;
+  flex-direction: column;
+  padding: 80px 80px;
+}
+.p-content .page-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 120px;
+  color: var(--orange);
+  opacity: 0.12;
+  position: absolute;
+  top: 40px;
+  right: 80px;
+  font-weight: 700;
+}
+.p-content .badge {
+  display: inline-block;
+  color: #fff;
+  font-family: 'Fira Code', monospace;
+  font-size: 24px;
+  padding: 8px 24px;
+  border-radius: 6px;
+  margin-bottom: 36px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  align-self: flex-start;
+}
+.p-content .badge--orange { background: var(--orange); }
+.p-content .badge--dark { background: var(--ink); }
+.p-content .badge--deep { background: var(--orange-deep); }
+
+.p-content h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: 72px;
+  color: var(--ink);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+.p-content .sub {
+  font-size: 38px;
+  color: var(--ink-light);
+  margin-bottom: 48px;
+  line-height: 1.6;
+}
+.p-content .rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+.p-content .row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 36px;
+  border-radius: 12px;
+}
+.p-content .row:nth-child(odd) {
+  background: rgba(241,117,45,0.04);
+}
+.p-content .row:nth-child(even) {
+  background: transparent;
+}
+.p-content .row .icon {
+  font-size: 40px;
+  flex-shrink: 0;
+}
+.p-content .row .text {
+  font-size: 40px;
+  color: var(--ink);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.p-content .row .text strong {
+  color: var(--orange-deep);
+  font-weight: 700;
+}
+
+/* ========== 末页/金句页 ========== */
+.p-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 100px 90px;
+}
+.p-end .quote-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.p-end .quote-line {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.p-end .quote-line--large {
+  font-size: 120px;
+  margin-bottom: 24px;
+}
+.p-end .quote-line--highlight {
+  font-size: 108px;
+  color: var(--orange);
+  margin-bottom: 24px;
+}
+.p-end .bottom-info {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.p-end .info-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 36px;
+  color: var(--ink-light);
+}
+.p-end .info-line .value {
+  font-family: 'Fira Code', monospace;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="export-bar">
+  <button onclick="exportAll()">📥 一键导出全部PNG</button>
+  <span class="hint">每张卡片导出为1080×1440 PNG</span>
+</div>
+
+<div class="cards-container">
+
+<!-- ===== 第一页：理念/愿景 ===== -->
+<!-- 传达这次更新的"为什么"，手动断句避免孤字 -->
+<div class="card p-philosophy" data-card="1">
+  <div class="big-quote">"</div>
+  <p class="body-text">
+    <!-- 正文内容，用<br>手动断句，<br><br>分段 -->
+    <!-- 用 <span class="hl">关键词</span> 橙色高亮 -->
+    在这里写愿景/理念文案...<br>
+    <span class="hl">高亮关键词</span>
+  </p>
+  <span class="page-num">01</span>
+</div>
+
+<!-- ===== 中间页：功能/内容（可重复多页） ===== -->
+<!-- badge 颜色轮换：badge--orange / badge--dark / badge--deep -->
+<div class="card p-content" data-card="2">
+  <span class="page-num">02</span>
+  <span class="badge badge--orange">FEATURE 01</span>
+  <h2>功能名称</h2>
+  <p class="sub">一句话副标题描述</p>
+  <div class="rows">
+    <div class="row">
+      <span class="icon">🧠</span>
+      <span class="text"><strong>要点标题</strong>：具体说明文字</span>
+    </div>
+    <div class="row">
+      <span class="icon">📂</span>
+      <span class="text"><strong>要点标题</strong>：具体说明文字</span>
+    </div>
+    <div class="row">
+      <span class="icon">✨</span>
+      <span class="text"><strong>要点标题</strong>：具体说明文字</span>
+    </div>
+    <!-- 每页 3~5 行为宜 -->
+  </div>
+</div>
+
+<!-- ===== 末页：金句 + 链接 + 邀请码 ===== -->
+<!-- 金句尽可能大，撑满画面 -->
+<div class="card p-end" data-card="last">
+  <div class="quote-lines">
+    <div class="quote-line quote-line--large">第一句话，</div>
+    <div class="quote-line quote-line--highlight">高亮的第二句，</div>
+    <div class="quote-line quote-line--large">第三句话。</div>
+  </div>
+  <div class="bottom-info">
+    <div class="info-line">Try：<span class="value">cola.app</span></div>
+    <div class="info-line">Code：<span class="value">MEETCOLA</span></div>
+  </div>
+</div>
+
+</div><!-- cards-container -->
+
+<script>
+async function exportAll() {
+  const btn = document.querySelector('.export-bar button');
+  btn.textContent = '导出中...';
+  btn.disabled = true;
+  await document.fonts.ready;
+  const cards = document.querySelectorAll('.card');
+  const zip = new JSZip();
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const origTransform = card.style.transform;
+    const origMargin = card.style.marginBottom;
+    card.style.transform = 'none';
+    card.style.marginBottom = '0';
+    await new Promise(r => setTimeout(r, 100));
+    const canvas = await html2canvas(card, {
+      width: 1080,
+      height: 1440,
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#FFF8F0',
+      logging: false
+    });
+    card.style.transform = origTransform || 'scale(0.45)';
+    card.style.transformOrigin = 'top center';
+    card.style.marginBottom = origMargin || '-792px';
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+    zip.file(`card-${String(i+1).padStart(2,'0')}.png`, blob);
+  }
+  const content = await zip.generateAsync({ type: 'blob' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(content);
+  a.download = 'announcement-cards.zip';
+  a.click();
+  btn.textContent = '📥 一键导出全部PNG';
+  btn.disabled = false;
+}
+</script>
+
+</body>
+</html>

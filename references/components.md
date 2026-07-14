@@ -1696,8 +1696,8 @@ Hover时出现品牌渐变顶条。
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0d1117;
-  color: #fff;
+  background: #faf6eb;
+  color: var(--ink);
   padding: clamp(60px, 8vh, 120px) 2rem;
 }
 .quote-inner {
@@ -3401,3 +3401,166 @@ CSS Grid两栏布局、2px粗边框系统、酒店名跨列、日期蓝色大字
 - 用 `<br>` 手动断行，控制阅读节奏，不要挤成一坨
 - 用户署名格式：`— 昵称 · Cola用户`
 - 导出尺寸：1080×1440（3:4），建议2倍清晰度（2160×2880）
+
+---
+
+## 33. 地球Online · 游戏评论区面板
+
+适用场景：Cola功能介绍转化为"人类观察日记"、产品feature用游戏化语言包装、用户痛点展示
+
+```html
+<div class="card earth-review">
+  <div class="eo-header">
+    <span class="globe">🌍</span>
+    <span class="title">地球Online</span>
+    <span class="tag">物种观察日志</span>
+  </div>
+  <div class="eo-rating">
+    <span class="label">情绪管理系统评分：</span>
+    <span class="stars">⭐☆☆☆☆</span>
+  </div>
+  <div class="eo-body">
+    <div class="obs-header"><span class="emoji">🐱</span><span class="obs-title">物种观察 #001</span></div>
+    <span class="debuff">⚠️ DEBUFF: 情绪溢出</span>
+    <p class="main-text">人类有时候像猫，<br>经常有情绪，但又说不出来。</p>
+    <div class="solution">✅ 已部署解决方案：<strong>心迹系统</strong><br>写下那些他们没开口说的东西。</div>
+  </div>
+  <div class="eo-footer"><img src="avatar.png" alt="Cola"><span>ColaOS · 首个有灵魂的操作系统</span></div>
+</div>
+```
+
+```css
+.earth-review { background: #f5f3ef; padding: 80px; display: flex; flex-direction: column; }
+.eo-header { display: flex; align-items: center; gap: 20px; padding-bottom: 32px; border-bottom: 3px solid #222; }
+.eo-header .globe { font-size: 56px; }
+.eo-header .title { font-size: 40px; font-weight: 900; color: #222; }
+.eo-header .tag { font-family: 'Fira Code', monospace; font-size: 28px; color: #888; margin-left: auto; }
+.eo-rating { margin-top: 32px; display: flex; align-items: center; gap: 12px; }
+.eo-rating .label { font-size: 32px; font-weight: 700; color: #555; }
+.eo-rating .stars { font-size: 40px; letter-spacing: 4px; }
+.eo-body { flex: 1; margin-top: 40px; background: white; border: 3px solid #222; border-radius: 16px; padding: 64px; display: flex; flex-direction: column; justify-content: center; }
+.eo-body .obs-header { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
+.eo-body .obs-header .emoji { font-size: 100px; }
+.eo-body .obs-header .obs-title { font-size: 36px; font-weight: 900; color: var(--orange); }
+.eo-body .debuff { font-family: 'Fira Code', monospace; font-size: 28px; color: #ef4444; background: #fef2f2; padding: 12px 24px; border-radius: 8px; display: inline-block; margin-bottom: 32px; }
+.eo-body .main-text { font-size: 48px; font-weight: 700; line-height: 1.7; color: #222; }
+.eo-body .solution { margin-top: 48px; background: #f0fdf4; border: 2px solid #4ade80; border-radius: 12px; padding: 32px 40px; font-size: 38px; color: #166534; line-height: 1.6; }
+.eo-body .solution strong { color: #15803d; }
+.eo-footer { margin-top: 32px; display: flex; align-items: center; gap: 16px; }
+.eo-footer img { width: 48px; height: 48px; }
+.eo-footer span { font-size: 28px; color: #888; }
+```
+
+使用要点：
+- 五星评分用来吐槽人类某个"系统"有多拉胯（情绪管理/记忆力/时间管理等）
+- debuff标签用红色，solution用绿色，形成"问题→解决"的游戏化叙事
+- 观察编号递增（#001/#002/#003），每张卡片一个"物种观察"
+- 动物emoji选择要贴合比喻（猫=情绪/鸽子=遗忘/骆驼=负重）
+- 整体基调：可爱吐槽，不是真的在骂
+
+---
+
+## 34. 地球Online · 手绘差评卡
+
+适用场景：更活泼更有梗的版本，适合年轻化传播、搞笑向内容
+
+```html
+<div class="card earth-review-sketch">
+  <div class="eo-header">
+    <span class="globe">🌍</span>
+    <span class="title">地球Online</span>
+    <span class="server">「人类服」</span>
+  </div>
+  <div class="eo-rating-row">
+    <span class="label">用户评价：</span>
+    <span class="stars">⭐☆☆☆☆</span>
+  </div>
+  <div class="eo-main-area">
+    <div class="big-emoji">🐱</div>
+    <p class="complaint">情绪管理系统<em>差评!!</em><br>经常有情绪但又说不出来<br>这个Bug什么时候修！！</p>
+  </div>
+  <div class="fix-banner">✅ 已修复 → 部署<strong>「心迹」</strong>系统</div>
+</div>
+```
+
+```css
+.earth-review-sketch { background: #f5f3ef; border: 6px solid #222; padding: 80px; display: flex; flex-direction: column; }
+.earth-review-sketch .eo-header { display: flex; align-items: center; gap: 16px; padding-bottom: 28px; border-bottom: 4px solid #222; }
+.earth-review-sketch .eo-header .globe { font-size: 48px; }
+.earth-review-sketch .eo-header .title { font-family: 'ZCOOL QingKe HuangYou', sans-serif; font-size: 44px; color: #222; }
+.earth-review-sketch .eo-header .server { font-size: 32px; color: #888; margin-left: auto; }
+.earth-review-sketch .eo-rating-row { margin-top: 28px; display: flex; align-items: center; gap: 16px; }
+.earth-review-sketch .eo-rating-row .label { font-size: 32px; font-weight: 700; }
+.earth-review-sketch .eo-rating-row .stars { font-size: 44px; }
+.earth-review-sketch .eo-main-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.earth-review-sketch .eo-main-area .big-emoji { font-size: 240px; margin-bottom: 48px; }
+.earth-review-sketch .eo-main-area .complaint { font-family: 'ZCOOL QingKe HuangYou', sans-serif; font-size: 56px; line-height: 1.6; color: #222; }
+.earth-review-sketch .eo-main-area .complaint em { font-style: normal; color: #ef4444; }
+.earth-review-sketch .fix-banner { background: var(--orange); border-radius: 12px; padding: 36px 48px; text-align: center; font-size: 40px; font-weight: 700; color: white; }
+.earth-review-sketch .fix-banner strong { text-decoration: underline; }
+```
+
+使用要点：
+- 粗黑边框+手写字体=社区手绘梗图感
+- 吐槽语气要到位："这个Bug什么时候修！！"、"差评!!"
+- 底部fix-banner用橙色底白字做"已修复"的反转
+- 「人类服」可替换为其他服务器名（「打工服」「考试服」「恋爱服」）
+- 字体用 ZCOOL QingKe HuangYou 增强手绘感
+
+---
+
+## 35. 地球Online · 系统弹窗通知
+
+适用场景：功能发布通知、新feature介绍、用户痛点+解决方案的弹窗叙事
+
+```html
+<div class="card earth-popup-wrap">
+  <div class="eo-popup">
+    <div class="popup-header">
+      <span class="globe">🌍</span>
+      <span class="title">地球Online · 系统通知</span>
+      <span class="close">×</span>
+    </div>
+    <div class="popup-body">
+      <div class="alert-icon">🐱</div>
+      <div class="alert-title">检测到人类玩家存在隐藏debuff</div>
+      <div class="alert-sub">物种观察 #001 · 猫型情绪障碍</div>
+      <div class="detail-box">
+        <p class="line"><span class="tag">症状</span>经常有情绪，但又说不出来</p>
+        <p class="line"><span class="tag">症状</span>有时候自己都不知道在烦什么</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary">部署心迹系统 ✨</button>
+        <button class="btn secondary">忽略（不推荐）</button>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+```css
+.earth-popup-wrap { background: #e8e5df; display: flex; align-items: center; justify-content: center; padding: 60px; }
+.eo-popup { width: 100%; max-width: 920px; background: white; border-radius: 20px; box-shadow: 0 24px 80px rgba(0,0,0,0.15); overflow: hidden; }
+.eo-popup .popup-header { background: #1A1A2E; padding: 32px 48px; display: flex; align-items: center; gap: 16px; }
+.eo-popup .popup-header .globe { font-size: 36px; }
+.eo-popup .popup-header .title { color: white; font-size: 30px; font-weight: 700; }
+.eo-popup .popup-header .close { margin-left: auto; color: #888; font-size: 36px; }
+.eo-popup .popup-body { padding: 64px; }
+.eo-popup .popup-body .alert-icon { font-size: 100px; text-align: center; margin-bottom: 40px; }
+.eo-popup .popup-body .alert-title { font-size: 44px; font-weight: 900; text-align: center; color: #1A1A2E; margin-bottom: 16px; }
+.eo-popup .popup-body .alert-sub { font-size: 30px; color: #888; text-align: center; margin-bottom: 48px; }
+.eo-popup .popup-body .detail-box { background: #f9fafb; border-radius: 12px; padding: 40px; margin-bottom: 40px; }
+.eo-popup .popup-body .detail-box .line { font-size: 36px; line-height: 2; color: #333; }
+.eo-popup .popup-body .detail-box .line .tag { font-family: 'Fira Code', monospace; font-size: 24px; background: #fee2e2; color: #ef4444; padding: 4px 12px; border-radius: 4px; margin-right: 12px; }
+.eo-popup .popup-body .btn-row { display: flex; gap: 20px; justify-content: center; }
+.eo-popup .popup-body .btn { padding: 24px 48px; border-radius: 12px; font-size: 32px; font-weight: 700; border: none; }
+.eo-popup .popup-body .btn.primary { background: #F1752D; color: white; }
+.eo-popup .popup-body .btn.secondary { background: #f3f4f6; color: #555; }
+```
+
+使用要点：
+- 弹窗头部用深色底，模拟macOS窗口
+- 按钮必须有一个"忽略（不推荐）"选项增加幽默感
+- detail-box里的tag标签用红色底白字（症状/危险/Bug等）
+- 适合单feature介绍，一张卡片讲一个功能
+- 可以系列化：每张卡一个弹窗，形成"通知连续弹出"的感觉
